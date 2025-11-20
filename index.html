@@ -155,12 +155,59 @@
 
     /* Small screen adjustments */
     @media (max-width: 480px){
-      .container {  
+      .container {
         padding: 18px 7vw 21px 7vw;
         min-width: 70vw;
       }
       h1 { font-size: 1.14em;}
       .prompt p { font-size: 1em;}
+    }
+
+    /* Glowing footer */
+    .footer-glow {
+      position: fixed;
+      left: 0; right: 0;
+      bottom: 14px;
+      width: 100vw;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .footer-glow-content {
+      background: transparent;
+      color: var(--gold);
+      font-weight: 700;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 1.05em;
+      letter-spacing: 1.59px;
+      text-shadow:
+        0 0 8px var(--gold),
+        0 0 14px #fffac1,
+        0 0 6px var(--gold-dark);
+      animation: glow 1.6s ease-in-out infinite alternate;
+      border-radius: 6px;
+      padding: 6px 18px 5px 18px;
+      box-shadow: 0 0 0 0 transparent;
+      user-select: none;
+      opacity: 0.93;
+    }
+    @keyframes glow {
+      from {
+        text-shadow:
+          0 0 8px var(--gold),
+          0 0 18px #fffac1,
+          0 0 12px var(--gold-dark);
+        opacity: 0.97;
+      }
+      to {
+        text-shadow:
+          0 0 18px #ffe154,
+          0 0 32px #fffac1,
+          0 0 22px var(--gold-dark);
+        opacity: 1;
+      }
     }
   </style>
 </head>
@@ -170,6 +217,9 @@
       <div class="loader" id="loader"></div>
       <span class="status-msg" id="msg">Loading...</span>
     </div>
+  </div>
+  <div class="footer-glow">
+    <div class="footer-glow-content">Developed by Dev Malvryx</div>
   </div>
 
   <script>
